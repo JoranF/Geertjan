@@ -1,6 +1,6 @@
 # Ontwerp kapperssite
 
-Richting: zwart-wit, op verzoek van Joran. Zwarte vlakken voor hero en contact, wit en lichtgrijs ertussen. Foto's worden in grijstinten getoond.
+Richting: zwart-wit, op verzoek van Joran. Zwarte vlakken voor hero en contact, wit en lichtgrijs ertussen. Foto's blijven in kleur.
 
 - Kleur: zwart #000, wit #fff, inkt #0a0a0a, lichtgrijs #efefef, middengrijs #525252 voor bijtekst. Geen kleuraccent.
 - Letter: Bowlby One voor koppen (uithangbord), Figtree voor tekst, 17px.
