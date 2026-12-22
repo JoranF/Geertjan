@@ -37,7 +37,7 @@ const schema = {
 
 const beeld = (w) => w.foto
   ? `<img src="/fotos/${esc(w.foto)}" alt="${esc(w.naam)}, geknipt bij ${esc(zaak.naam)} in ${esc(zaak.plaats)}" loading="lazy">`
-  : `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tekening: ${esc(w.naam)}"><path d="M-60-20h240v140H-60z" fill="${w.b}"/><circle cx="50" cy="46" r="41" fill="${w.b === '#fff' ? '#8fd0fb' : '#fff'}" opacity="${w.b === '#fff' ? 1 : 0.18}"/>${kop(w)}</svg>`;
+  : `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tekening: ${esc(w.naam)}"><path d="M-60-20h240v140H-60z" fill="${w.b}"/><circle cx="50" cy="46" r="41" fill="${w.b === '#fff' ? '#c9c9c9' : '#fff'}" opacity="${w.b === '#fff' ? 1 : 0.18}"/>${kop(w)}</svg>`;
 
 writeFileSync(new URL('./public/index.html', import.meta.url), `<!DOCTYPE html>
 <html lang="nl">
@@ -54,7 +54,7 @@ writeFileSync(new URL('./public/index.html', import.meta.url), `<!DOCTYPE html>
 <meta property="og:url" content="__SITE_URL__/">
 <meta property="og:image" content="__SITE_URL__/deel.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a55b8">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="/icoon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/bowlby.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/stijl.css">
@@ -76,14 +76,14 @@ ${tafel()}</div></div>
 <section id="diensten"><div class="in twee"><div class="l"><h2>Diensten en prijzen</h2><p>Dit is een greep uit het aanbod. Op Fresha staan alle diensten en zie je meteen welke tijden vrij zijn.</p>${boek('Boek op Fresha')}</div>
 <ul id="lijst">${diensten.map((d) => `<li><b>${esc(d.naam)}</b><span>${esc(d.duur)}</span><em>${d.vanaf ? 'vanaf ' : ''}${euro(d.prijs)}</em></li>`).join('\n')}</ul></div></section>
 
-<section class="over" id="kapper"><div class="in"><div><h2>${esc(zaak.kapper)} knipt je</h2><p>${esc(zaak.kapper)} is allround kapper en eigenaar van ${esc(zaak.naam)} in ${esc(zaak.plaats)}. Hij knipt heren, dames en kinderen, met de nadruk op strakke fades, knippen en kleuren.</p><p>Je krijgt je afspraak direct bevestigd, kinderen zijn welkom en je kunt er parkeren.</p></div>
+<section class="over" id="kapper"><div class="in"><div><h2>${esc(zaak.kapper)} knipt je</h2><p>${esc(zaak.kapper)} ${esc(zaak.naam)} is allround kapper met een eigen zaak in ${esc(zaak.plaats)}. Hij knipt heren, dames en kinderen, met de nadruk op strakke fades, knippen en kleuren.</p><p>Je krijgt je afspraak direct bevestigd, kinderen zijn welkom en je kunt er parkeren.</p></div>
 <div class="score"><b>${zaak.score}</b>gemiddeld uit ${zaak.beoordelingen} beoordelingen op Fresha.<br><a href="${zaak.fresha}">Lees de beoordelingen</a></div></div></section>
 
 <section class="boek" id="contact"><div class="in"><div><h2>Kom langs</h2><p>Boek je afspraak online. Kies op Fresha je dienst en een tijd die vrij is.</p>${boek('Boek op Fresha', true)}</div>
 <div><h3>Openingstijden</h3><ul>${Object.entries(tijden).map(([d, t]) => `<li>${d}<span>${t ? t.join(' tot ') : 'gesloten'}</span></li>`).join('')}</ul></div>
 <div><h3>Adres</h3><address>${esc(zaak.naam)}<br>${esc(zaak.straat)}<br>${esc(zaak.postcode)} ${esc(zaak.plaats)}</address><p><a href="${kaart}">Route op Google Maps</a></p></div></div></section>
 </main>
-<footer><div class="in"><span>${esc(zaak.naam)}, kapper in ${esc(zaak.plaats)}</span><a href="${insta}">Instagram</a></div></footer>
+<footer><div class="in"><span>${esc(zaak.kapper)} ${esc(zaak.naam)}, kapper in ${esc(zaak.plaats)}</span><a href="${insta}">Instagram</a></div></footer>
 </body>
 </html>
 `);

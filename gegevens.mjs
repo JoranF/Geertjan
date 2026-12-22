@@ -1,7 +1,7 @@
 // Alles wat op de site staat. Pas hier aan, de rest volgt vanzelf.
 // Diensten, prijzen, tijden en beoordeling: Fresha, 22 december 2026.
 export const zaak = {
-  naam: 'Van Deelen',
+  naam: 'van Deelen',
   kapper: 'Geertjan',
   straat: 'Prinses Beatrixstraat 30',
   postcode: '6668 AK',
@@ -34,10 +34,10 @@ export const diensten = [
 
 // foto: bestandsnaam in public/fotos. Zonder foto staat er een tekening.
 export const werk = [
-  { naam: 'Strakke fade', s: 'fade', h: '#1d1613', k: '#c98f6b', b: '#0a55b8' },
-  { naam: 'Krullen', s: 'krul', h: '#2a1811', k: '#8a5636', b: '#cf1b26' },
-  { naam: 'Highlights', s: 'lang', h: '#a8743a', k: '#efc4a5', b: '#fff', licht: true },
-  { naam: 'Crop', s: 'crop', h: '#8a5a2c', k: '#efc4a5', b: '#5db4ee' },
-  { naam: 'Halflang', s: 'lang', h: '#5b3420', k: '#dba47f', b: '#0b1b33' },
-  { naam: 'Taper', s: 'taper', h: '#14100f', k: '#6f432b', b: '#8fd0fb' },
+  { naam: 'Strakke fade', s: 'fade', h: '#181818', k: '#9c9c9c', b: '#0f0f0f' },
+  { naam: 'Krullen', s: 'krul', h: '#1d1d1d', k: '#626262', b: '#c4c4c4' },
+  { naam: 'Highlights', s: 'lang', h: '#7d7d7d', k: '#cdcdcd', b: '#fff', licht: true },
+  { naam: 'Crop', s: 'crop', h: '#636363', k: '#cdcdcd', b: '#8a8a8a' },
+  { naam: 'Halflang', s: 'lang', h: '#3d3d3d', k: '#b0b0b0', b: '#2b2b2b' },
+  { naam: 'Taper', s: 'taper', h: '#111111', k: '#4d4d4d', b: '#dcdcdc' },
 ];
