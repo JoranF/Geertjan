@@ -1,6 +1,6 @@
 // Maakt public/index.html uit gegevens.mjs. Draaien: node build.mjs
 import { writeFileSync } from 'node:fs';
-import { zaak, tijden, diensten, werk } from './gegevens.mjs';
+import { zaak, tijden, diensten, werk, fotos } from './gegevens.mjs';
 import { kop, tafel } from './tekening.mjs';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -35,9 +35,8 @@ const schema = {
   },
 };
 
-const beeld = (w) => w.foto
-  ? `<img src="/fotos/${esc(w.foto)}" alt="${esc(w.naam)}, geknipt bij ${esc(zaak.naam)} in ${esc(zaak.plaats)}" loading="lazy">`
-  : `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tekening: ${esc(w.naam)}"><path d="M-60-20h240v140H-60z" fill="${w.b}"/><circle cx="50" cy="46" r="41" fill="${w.b === '#fff' ? '#c9c9c9' : '#fff'}" opacity="${w.b === '#fff' ? 1 : 0.18}"/>${kop(w)}</svg>`;
+const tekening = (w) => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tekening: ${esc(w.naam)}"><path d="M-60-20h240v140H-60z" fill="${w.b}"/><circle cx="50" cy="46" r="41" fill="${w.b === '#fff' ? '#c9c9c9' : '#fff'}" opacity="${w.b === '#fff' ? 1 : 0.18}"/>${kop(w)}</svg><figcaption>${esc(w.naam)}</figcaption>`;
+const foto = (f) => f ? `<img src="${esc(f.src)}" alt="${esc(f.alt)} van ${esc(zaak.kapper)} ${esc(zaak.naam)}, kapper in ${esc(zaak.plaats)}" loading="lazy" decoding="async" onload="this.parentNode.classList.add('echt')" onerror="this.remove()">` : '';
 
 writeFileSync(new URL('./public/index.html', import.meta.url), `<!DOCTYPE html>
 <html lang="nl">
@@ -57,6 +56,7 @@ writeFileSync(new URL('./public/index.html', import.meta.url), `<!DOCTYPE html>
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/icoon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/bowlby.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://images.fresha.com">
 <link rel="stylesheet" href="/stijl.css">
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
 </head>
@@ -70,8 +70,8 @@ ${boek('Boek nu', true)}</div></header>
 <div class="rij">${boek('Boek op Fresha', true)}<a href="#diensten">Bekijk de prijzen</a></div></div>
 ${tafel()}</div></div>
 
-<section class="werk" id="werk"><div class="in"><div class="kop"><h2>Van fade tot highlights</h2><p>Zijn echte werk zie je op Instagram: <a href="${insta}">@${esc(zaak.insta)}</a></p></div>
-<div class="grid">${werk.map((w) => `<figure>${beeld(w)}<figcaption>${esc(w.naam)}</figcaption></figure>`).join('\n')}</div></div></section>
+<section class="werk" id="werk"><div class="in"><div class="kop"><h2>Van fade tot highlights</h2><p>Meer van zijn werk op Instagram: <a href="${insta}">@${esc(zaak.insta)}</a></p></div>
+<div class="grid">${werk.map((w, i) => `<figure>${tekening(w)}${foto(fotos[i])}</figure>`).join('\n')}</div></div></section>
 
 <section id="diensten"><div class="in twee"><div class="l"><h2>Diensten en prijzen</h2><p>Dit is een greep uit het aanbod. Op Fresha staan alle diensten en zie je meteen welke tijden vrij zijn.</p>${boek('Boek op Fresha')}</div>
 <ul id="lijst">${diensten.map((d) => `<li><b>${esc(d.naam)}</b><span>${esc(d.duur)}</span><em>${d.vanaf ? 'vanaf ' : ''}${euro(d.prijs)}</em></li>`).join('\n')}</ul></div></section>

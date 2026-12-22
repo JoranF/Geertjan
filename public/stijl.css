@@ -48,4 +48,5 @@ footer{border-top:1px solid #ffffff4d;background:#000;color:#fff;padding:28px 0;
 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}figure:last-child:not(:only-child){grid-column:span 2;aspect-ratio:2/1}}
 @media(max-width:480px){.boek .in{grid-template-columns:minmax(0,1fr)}header .btn{padding-inline:16px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.streep{animation:none}html{scroll-behavior:auto}}
-figure img{filter:grayscale(1)}
+figure img{position:absolute;inset:0;color:transparent;filter:grayscale(1)}
+figure.echt svg,figure.echt figcaption{visibility:hidden}
